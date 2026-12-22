@@ -4,7 +4,11 @@ from datetime import date
 from pathlib import Path
 
 import requests
+import socket
+import urllib3.util.connection as conexao_urllib3
 
+
+conexao_urllib3.allowed_gai_family = lambda: socket.AF_INET
 SERIE_DOLAR = 1
 DATA_INICIAL = "01/01/2020"
 DATA_FINAL = date.today().strftime("%d/%m/%Y")
