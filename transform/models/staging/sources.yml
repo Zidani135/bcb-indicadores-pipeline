@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bcb_raw
+    schema: main
+    description: Tabela carregada pelo pipeline Python a partir da API SGS do Banco Central.
+    tables:
+      - name: indicadores
+        description: Dólar PTAX (1), Selic meta (432) e IPCA (433), com upsert por série e data.
+        columns:
+          - name: serie_codigo
+          - name: serie_nome
+          - name: data
+          - name: valor

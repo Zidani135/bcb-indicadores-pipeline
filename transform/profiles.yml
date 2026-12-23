@@ -1,0 +1,7 @@
+transform:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/bcb.duckdb
+      threads: 4

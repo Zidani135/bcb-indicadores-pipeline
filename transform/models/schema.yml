@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_indicadores
+    description: Séries do BCB tipadas, sem datas futuras.
+    columns:
+      - name: serie_codigo
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 432, 433]
+      - name: data
+        tests:
+          - not_null
+      - name: valor
+        tests:
+          - not_null
+
+  - name: mart_indicadores_mensal
+    description: Indicadores agregados por mês, com IPCA acumulado de 12 meses encadeado.
+    columns:
+      - name: mes
+        tests:
+          - unique
+          - not_null
+      - name: dolar_medio
+        tests:
+          - not_null
+      - name: selic_meta_fim_mes
+        tests:
+          - not_null

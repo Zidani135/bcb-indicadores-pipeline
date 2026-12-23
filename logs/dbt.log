@@ -1,0 +1,42 @@
+[0m19:46:59.657446 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000257BCE3A510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000257BAA18CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000257BF7F7D90>]}
+
+
+============================== 19:46:59.662020 | 6bcb2e87-3ce1-424a-9375-cb61c3a761ce ==============================
+[0m19:46:59.662020 [info ] [MainThread]: Running with dbt=1.12.8
+[0m19:46:59.662544 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\zidan\\.dbt', 'invocation_command': 'dbt init transform --skip-profile-setup', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m19:46:59.685256 [debug] [MainThread]: Starter project path: C:\Users\zidan\Downloads\Projetos\Projeto BCB\bcb-indicadores-pipeline\venv\Lib\site-packages\dbt\include\starter_project
+[0m19:46:59.706581 [info ] [MainThread]: Your new dbt project "transform" was created!
+Initialized new project in C:\Users\zidan\Downloads\Projetos\Projeto BCB\bcb-indicadores-pipeline\transform\transform
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m19:46:59.707637 [debug] [MainThread]: Command `dbt init` succeeded at 19:46:59.707526 after 0.18 seconds
+[0m19:46:59.707925 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000257BF8AC2B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000257BF8B0050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000257BF8B8050>]}
+[0m19:46:59.708218 [debug] [MainThread]: Flushing usage events
+[0m19:47:01.756593 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m19:50:32.559905 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001465D01A510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001465AC68E10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001465FA5B9D0>]}
+
+
+============================== 19:50:32.563842 | aedafcdc-a197-49af-a228-2d6b887acd7a ==============================
+[0m19:50:32.563842 [info ] [MainThread]: Running with dbt=1.12.8
+[0m19:50:32.564442 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt run --profiles-dir .', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m19:50:32.564939 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\zidan\Downloads\Projetos\Projeto BCB\bcb-indicadores-pipeline\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m19:50:32.565576 [debug] [MainThread]: Command `dbt run` failed at 19:50:32.565480 after 0.12 seconds
+[0m19:50:32.565845 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001465F9CE060>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001465F9EF770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001465FA957B0>]}
+[0m19:50:32.566107 [debug] [MainThread]: Flushing usage events
+[0m19:50:33.334456 [debug] [MainThread]: An error was encountered while trying to flush usage events
