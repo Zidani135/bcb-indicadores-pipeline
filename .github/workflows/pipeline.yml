@@ -1,0 +1,56 @@
+name: Pipeline BCB
+
+on:
+  schedule:
+    # Segunda a sexta, 23h UTC = 20h em Brasília, depois do fechamento do PTAX
+    - cron: "0 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Restaurar DuckDB do cache
+        uses: actions/cache@v4
+        with:
+          path: data/bcb.duckdb
+          key: bcb-duckdb-${{ github.run_id }}
+          restore-keys: |
+            bcb-duckdb-
+
+      - name: Extrair séries do BCB
+        run: python src/extrair_series.py
+
+      - name: Carregar no DuckDB com upsert
+        run: python src/carregar_duckdb.py
+
+      - name: dbt run + test
+        working-directory: transform
+        run: dbt build --profiles-dir .
+
+      - name: Commitar dados raw novos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          if git diff --cached --quiet; then
+            echo "Sem dados novos para commitar."
+          else
+            git commit -m "Dados BCB atualizados em $(date -u +%F)"
+            git push
+          fi

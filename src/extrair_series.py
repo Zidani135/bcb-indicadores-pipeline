@@ -18,7 +18,11 @@ SERIES = {
 
 MAX_TENTATIVAS = 3
 DATA_INICIAL_PADRAO = date(2020, 1, 1)
-OVERLAP_DIAS = 7
+OVERLAP_DIAS = {
+    1: 7,     # dólar PTAX, diário
+    432: 7,   # Selic meta, diária
+    433: 45,  # IPCA, mensal e sujeito a revisão
+}
 BANCO = Path("data/bcb.duckdb")
 
 
@@ -78,7 +82,7 @@ def data_inicial_incremental(codigo: int) -> date:
     ultima_data = resultado[0] if resultado else None
     if ultima_data is None:
         return DATA_INICIAL_PADRAO
-    return ultima_data - timedelta(days=OVERLAP_DIAS)
+    return ultima_data - timedelta(days=OVERLAP_DIAS[codigo])
 
 
 if __name__ == "__main__":
